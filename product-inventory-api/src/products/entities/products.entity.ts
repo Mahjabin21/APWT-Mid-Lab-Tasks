@@ -1,43 +1,47 @@
-import { Column, CreateDateColumn, Entity,PrimaryGeneratedColumn, UpdateDateColumn } from "typeorm";
+import {
+  Column,
+  CreateDateColumn,
+  Entity,
+  PrimaryGeneratedColumn,
+  UpdateDateColumn,
+} from 'typeorm';
 
 @Entity()
-export class Products{
+export class Products {
+  @PrimaryGeneratedColumn()
+  id: number;
 
-    @PrimaryGeneratedColumn()
-    id:number;
+  @Column()
+  name: string;
 
-    @Column()
-    name:string;
+  @Column({
+    nullable: true,
+  })
+  description: string;
 
-    @Column({
-        nullable:true,
-    })
-    description:string;
+  @Column({
+    type: 'decimal',
+    precision: 10,
+    scale: 2,
+  })
+  price: number;
 
-    @Column({
-        type:'decimal',
-        precision:10,
-        scale:2,
-    })
-    price:number;
+  @Column({
+    default: 0,
+  })
+  stock: number;
 
-    @Column({
-        default:0,
-    })
-    stock:number;
+  @Column()
+  category: string;
 
-    @Column()
-    category:string;
+  @Column({
+    default: true,
+  })
+  isActive: boolean;
 
-    @Column({
-        default:true,
-    })
-    isActive:boolean;
+  @CreateDateColumn()
+  createdAt: Date;
 
-    @CreateDateColumn()
-    createdAt:Date;
-
-    @UpdateDateColumn()
-    updatedAt:Date;
-
+  @UpdateDateColumn()
+  updatedAt: Date;
 }

@@ -9,6 +9,14 @@ async function bootstrap() {
     forbidNonWhitelisted: true,
     transform: true,
   }));
-  await app.listen(process.env.PORT ?? 3000);
+
+  // Lab 2: allow the Next.js app (port 3000) to call this API from the browser
+  app.enableCors({
+    origin: 'http://localhost:3000',
+    methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE'],
+  });
+
+  // Lab 2: the backend runs on 4000 because Next.js uses 3000
+  await app.listen(process.env.PORT ?? 4000);
 }
 await bootstrap();
